@@ -1,4 +1,19 @@
-# Agent Strava: core contracts and safety code
+<p align="center">
+  <img src=".github/assets/banner.png" alt="Agent Strava" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://strava.rent"><img src="https://img.shields.io/badge/Website-strava.rent-ff8a3d?style=for-the-badge&labelColor=101010" alt="Website"></a>
+  <a href="https://x.com/strava_agent"><img src="https://img.shields.io/badge/X-@strava__agent-f2ede6?style=for-the-badge&logo=x&logoColor=f2ede6&labelColor=101010" alt="X (Twitter)"></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security-model-f2ede6?style=for-the-badge&labelColor=101010" alt="Security model"></a>
+  <img src="https://img.shields.io/badge/Audit-not%20yet-d8380c?style=for-the-badge&labelColor=101010" alt="Not audited yet">
+</p>
+
+<p align="center"><b>Build, rent and deploy trading agents. Your capital never leaves your own vault.</b></p>
+
+---
+
+## Core contracts and safety code
 
 Agent Strava is a marketplace for trading agents. Creators publish a strategy, renters rent it for 7, 30 or 90 days, and the agent trades **the renter's own capital inside the renter's own vault**.
 
