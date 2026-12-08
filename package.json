@@ -1,0 +1,12 @@
+{
+  "name": "agent-strava-core",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {
+    "test": "pnpm test:contracts && pnpm test:shared",
+    "test:contracts": "pnpm --filter @agentex/contracts test",
+    "test:shared": "pnpm --filter @agentex/shared test",
+    "test:runtime": "pnpm --filter @agentex/agent-runtime test"
+  }
+}
