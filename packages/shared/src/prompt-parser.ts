@@ -145,7 +145,6 @@ export const parseStrategyPrompt = (prompt: string): ParsedPrompt => {
     strategy.execution.timeframe = tf;
     recognized.push(`Runs every ${tf}`);
   }
-  if (/\busdg\b/.test(text)) strategy.market.quoteAsset = "USDG";
 
   if (/low[- ]risk|conservative|safe/.test(text) && (strategy.risk.positionSizePct > 20 || strategy.exit.stopLossPct > 15)) {
     conflicts.push("You asked for a low-risk agent, but the position size or stop loss you specified is aggressive.");

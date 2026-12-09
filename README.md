@@ -52,7 +52,23 @@ pnpm test            # contracts + shared engine
 pnpm test:runtime    # sandbox escape tests (start the runtime first: pnpm --filter @agentex/agent-runtime start)
 ```
 
-Fork tests against a live network are opt-in: `FORK=1 pnpm --filter @agentex/contracts test`.
+Fork tests against Elysium mainnet are opt-in: `pnpm --filter @agentex/contracts test:fork`.
+
+## Deployments
+
+Live on **Elysium** (Kinetiq's Hyperliquid L2, chain 99901). Rentals are paid in **$STRAVA**.
+
+| Contract | Address |
+| --- | --- |
+| $STRAVA | [`0x81b963c346a0375a019d0f1965386f5067be2d10`](https://elyscan.live/token/0x81b963c346a0375a019d0f1965386f5067be2d10) |
+| AgentRegistry | [`0xf7d325742E52A685DAebaC210D65755DEE75F6B6`](https://elyscan.live/address/0xf7d325742E52A685DAebaC210D65755DEE75F6B6) |
+| RentalMarketplace | [`0xc603a9467Ca0FdEfE92a3c68Afe9c8c1bbbfEce2`](https://elyscan.live/address/0xc603a9467Ca0FdEfE92a3c68Afe9c8c1bbbfEce2) |
+| AgentVault | [`0xc229F739D8b06eCad519B45Dc597d6179f1a54b5`](https://elyscan.live/address/0xc229F739D8b06eCad519B45Dc597d6179f1a54b5) |
+| ExecutionManager | [`0x8937b40253ea165fA40E5e8Ebef649d02F150C5c`](https://elyscan.live/address/0x8937b40253ea165fA40E5e8Ebef649d02F150C5c) |
+| PerformanceRegistry | [`0xC5AdA970B8e66afC7C3a1FcbC9A74906871B42e9`](https://elyscan.live/address/0xC5AdA970B8e66afC7C3a1FcbC9A74906871B42e9) |
+| StravaV4Adapter | [`0x043E97112e167a1Ea78F18Fc80b2216e9745648F`](https://elyscan.live/address/0x043E97112e167a1Ea78F18Fc80b2216e9745648F) |
+
+Every deploy and wiring transaction is listed in [`contracts/deployments/elysium.json`](contracts/deployments/elysium.json).
 
 ## Contact
 

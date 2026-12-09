@@ -1,6 +1,6 @@
 import { createPublicClient, createWalletClient, encodeFunctionData, http, parseAbi, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { ROBINHOOD_CHAIN, type DexId } from "@agentex/shared";
+import { ELYSIUM_CHAIN, type DexId } from "@agentex/shared";
 
 /**
  * Execution infrastructure (production path).
@@ -16,8 +16,8 @@ import { ROBINHOOD_CHAIN, type DexId } from "@agentex/shared";
  */
 
 const env = process.env;
-// Mainnet only: Robinhood Chain (4663).
-const chain = ROBINHOOD_CHAIN;
+// Mainnet only: Elysium (99901).
+const chain = ELYSIUM_CHAIN;
 const isAddress = (v: string | undefined): v is Address => !!v && /^0x[a-fA-F0-9]{40}$/.test(v);
 
 const dexConfig = {

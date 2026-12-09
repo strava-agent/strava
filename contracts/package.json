@@ -5,8 +5,7 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "deploy:local": "hardhat run scripts/deploy.ts --network hardhat",
-    "deploy:mainnet": "hardhat run scripts/deploy.ts --network robinhood",
+    "deploy:mainnet": "hardhat run scripts/deploy-elysium.ts --network elysium",
     "test:fork": "node scripts/test-fork.cjs"
   },
   "devDependencies": {

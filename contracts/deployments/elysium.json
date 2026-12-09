@@ -1,0 +1,55 @@
+{
+  "network": "elysium",
+  "chainId": 99901,
+  "deployedAt": "2026-12-09",
+  "deployer": "0xd6dB62189F7A2c6646c6c4A377cFFcAA5e3A9210",
+  "treasury": "0x4829073AC8B260D2bba3cF909A3bEF0Af2A91470",
+  "executor": "0x00249763912ab8914677ba1a7b8fee268fcbe2c5",
+  "platformFeeBps": 1500,
+  "token": "0x81b963c346a0375a019d0f1965386f5067be2d10",
+  "postDeploy": {
+    "AgentVault.setExecutionManager": {
+      "tx": "0x43491091a7446e0d98037e752238c5ef71bd584e3bb7e40aad6e3f20bbce31fc"
+    },
+    "RentalMarketplace.grantRole(EXECUTION_ROLE, ExecutionManager)": {
+      "tx": "0xfd0709a9462e4d83abdb2bf6cb1296cddfc8b877f2150e5fe9878f271f5e5de4"
+    },
+    "PerformanceRegistry.grantRole(RECORDER_ROLE, ExecutionManager)": {
+      "tx": "0x34f1c36d552232a55a5ef23593cf11a981453fa23440aff66986203721457b9f"
+    },
+    "ExecutionManager.grantRole(EXECUTOR_ROLE)": {
+      "executor": "0x00249763912ab8914677ba1a7b8fee268fcbe2c5",
+      "tx": "0xb087bad3fe84e9c40166f1dcfe5fb14cc464d22044efbccc8d57ee47c85b61d9"
+    },
+    "AgentVault.setWeth": {
+      "weth": "0xbA876237B0F021A6c6D852d6c26E107997cC5E81",
+      "name": "WHYPE",
+      "tx": "0x5d556d684b1b8a950ee27b0705334461c626be07e40301dcbb293203915b56c9"
+    },
+    "RentalMarketplace.setTokenAllowed": {
+      "token": "0x81b963c346a0375a019d0f1965386f5067be2d10",
+      "name": "STRAVA (18 decimals)",
+      "tx": "0xbe84fa0fc9770e4632135775bf11178c5e7862521fb4588db81eb2fde72e50ad"
+    },
+    "ExecutionManager.setRouterVerified(StravaV4Adapter)": {
+      "router": "0x043E97112e167a1Ea78F18Fc80b2216e9745648F",
+      "tx": "0xa7f89e6dfc1fe895c1a17f3e28128bbf1a4bd862dfa5c4a80670a598a3968ecf"
+    }
+  },
+  "AgentRegistry": "0xf7d325742E52A685DAebaC210D65755DEE75F6B6",
+  "RentalMarketplace": "0xc603a9467Ca0FdEfE92a3c68Afe9c8c1bbbfEce2",
+  "AgentVault": "0xc229F739D8b06eCad519B45Dc597d6179f1a54b5",
+  "PerformanceRegistry": "0xC5AdA970B8e66afC7C3a1FcbC9A74906871B42e9",
+  "ExecutionManager": "0x8937b40253ea165fA40E5e8Ebef649d02F150C5c",
+  "StravaV4Adapter": "0x043E97112e167a1Ea78F18Fc80b2216e9745648F",
+  "uniswap": {
+    "poolManager": "0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1",
+    "stravaPool": {
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x81b963c346a0375a019d0f1965386f5067be2d10",
+      "fee": 8388608,
+      "tickSpacing": 200,
+      "hooks": "0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec"
+    }
+  }
+}

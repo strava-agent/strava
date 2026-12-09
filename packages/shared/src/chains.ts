@@ -1,55 +1,47 @@
 /**
- * Robinhood Chain network configuration.
+ * Elysium network configuration.
  *
- * Source: https://docs.robinhood.com/chain/connecting (verified 2026-10-30).
- * Robinhood Chain is an Arbitrum Orbit L2 with ETH as the native gas token.
+ * Elysium is Kinetiq's Hyperliquid L2 (an Arbitrum Orbit rollup settling to HyperEVM) with HYPE as
+ * the native gas token. Chain ID and public RPC: Kinetiq docs, Uniswap sdk-core (ChainId.ELYSIUM),
+ * checked against eth_chainId on 2026-12-09.
  */
-export const ROBINHOOD_CHAIN = {
-  id: 4663,
-  name: "Robinhood Chain",
-  network: "robinhood-chain",
-  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-  rpcUrl: "https://rpc.mainnet.chain.robinhood.com",
-  explorerUrl: "https://robinhoodchain.blockscout.com",
+export const ELYSIUM_CHAIN = {
+  id: 99901,
+  name: "Elysium",
+  network: "elysium",
+  nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 },
+  rpcUrl: "https://rpc.elysium.kinetiq.xyz",
+  explorerUrl: "https://elyscan.live",
   testnet: false,
 } as const;
 
-export type ChainConfig = typeof ROBINHOOD_CHAIN;
+export type ChainConfig = typeof ELYSIUM_CHAIN;
+
+/** $STRAVA, the platform token (Elysium, 18 decimals). Verified on-chain: name "strava agent", symbol STRAVA. */
+export const STRAVA_TOKEN = "0x81b963c346a0375a019d0f1965386f5067be2d10" as const;
 
 export type PaymentToken = {
-  symbol: "ETH" | "USDG";
+  symbol: "STRAVA";
   name: string;
-  /** null = native ETH. */
-  address: `0x${string}` | null;
+  address: `0x${string}`;
   decimals: number;
-  /** Payments are only accepted when the address has been verified against authoritative docs. */
   enabled: boolean;
   note: string;
 };
 
 const isAddress = (value: string | undefined): value is `0x${string}` => !!value && /^0x[a-fA-F0-9]{40}$/.test(value);
 
-/**
- * Payment token registry. ETH is native and always available. USDG is ERC-20 and its address must
- * come from configuration (USDG_TOKEN_ADDRESS + USDG_TOKEN_DECIMALS) after it has been verified
- * against Paxos / Robinhood documentation. We never ship a hardcoded token address.
- */
-export const buildPaymentTokens = (env: { usdgAddress?: string; usdgDecimals?: string }): PaymentToken[] => {
-  const usdgConfigured = isAddress(env.usdgAddress) && !!env.usdgDecimals && /^\d+$/.test(env.usdgDecimals);
-  return [
-    { symbol: "ETH", name: "Ether", address: null, decimals: 18, enabled: true, note: "Native gas token" },
-    {
-      symbol: "USDG",
-      name: "Global Dollar",
-      address: usdgConfigured ? (env.usdgAddress as `0x${string}`) : null,
-      decimals: usdgConfigured ? Number(env.usdgDecimals) : 6,
-      enabled: usdgConfigured,
-      note: usdgConfigured
-        ? "Configured via USDG_TOKEN_ADDRESS"
-        : "Set USDG_TOKEN_ADDRESS and USDG_TOKEN_DECIMALS after verifying them with the issuer's docs",
-    },
-  ];
-};
+/** Rentals are paid in $STRAVA only. STRAVA_TOKEN_ADDRESS may override the address (e.g. a fork). */
+export const buildPaymentTokens = (env: { stravaAddress?: string } = {}): PaymentToken[] => [
+  {
+    symbol: "STRAVA",
+    name: "Agent Strava",
+    address: isAddress(env.stravaAddress) ? env.stravaAddress : STRAVA_TOKEN,
+    decimals: 18,
+    enabled: true,
+    note: "Platform token on Elysium",
+  },
+];
 
-/** Reference rates used ONLY in demo mode to display quote-asset values in USD. */
-export const DEMO_USD_RATES = { ETH: 3_000, USDG: 1 } as const;
+/** Reference rates used ONLY in demo mode to display values in USD. */
+export const DEMO_USD_RATES = { HYPE: 60, STRAVA: 0.00001 } as const;

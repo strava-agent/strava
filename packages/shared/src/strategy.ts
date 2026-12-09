@@ -42,7 +42,7 @@ export type StrategyCategory = (typeof STRATEGY_CATEGORIES)[number];
 export const RISK_LEVELS = ["Low", "Medium", "High", "Degen"] as const;
 export type RiskLevel = (typeof RISK_LEVELS)[number];
 
-/** Pons v2 tokens trade on Uniswap v4 (with the Pons hook); first-generation (v1) tokens on Uniswap v3. */
+/** DEX protocols a strategy may name. On Elysium every traded pool is Uniswap v4 (launchpad pools are hooked v4 pools). */
 export const SUPPORTED_DEXES = ["uniswap-v4", "uniswap-v3", "uniswap-v2"] as const;
 export const DEX_LABELS: Record<(typeof SUPPORTED_DEXES)[number], string> = { "uniswap-v4": "Uniswap v4", "uniswap-v3": "Uniswap v3", "uniswap-v2": "Uniswap v2" };
 export type DexId = (typeof SUPPORTED_DEXES)[number];
@@ -64,8 +64,9 @@ export type RuleGroup = z.infer<typeof ruleGroupSchema>;
 export const strategySchema = z.object({
   schemaVersion: z.literal(1),
   market: z.object({
-    network: z.enum(["robinhood-chain"]),
-    quoteAsset: z.enum(["ETH", "USDG"]),
+    // Strategies saved before the move to Elysium say "robinhood-chain" / "ETH" / "USDG"; they read as Elysium / HYPE.
+    network: z.preprocess((v) => (v === "robinhood-chain" ? "elysium" : v), z.enum(["elysium"])),
+    quoteAsset: z.preprocess((v) => (v === "ETH" || v === "USDG" ? "HYPE" : v), z.enum(["HYPE"])),
     pairs: z.array(z.string().min(1).max(24)).max(50),
     minLiquidityUsd: z.number().min(0),
     minVolumeUsd: z.number().min(0),
@@ -98,12 +99,12 @@ export const newConditionId = () => `c${Date.now().toString(36)}${(conditionCoun
 export const defaultStrategy = (): Strategy => ({
   schemaVersion: 1,
   market: {
-    network: "robinhood-chain",
-    quoteAsset: "ETH",
+    network: "elysium",
+    quoteAsset: "HYPE",
     pairs: [],
     minLiquidityUsd: 50_000,
     minVolumeUsd: 25_000,
-    dexes: ["uniswap-v4", "uniswap-v3"],
+    dexes: ["uniswap-v4"],
   },
   entry: {
     logic: "all",

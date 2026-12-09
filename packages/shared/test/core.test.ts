@@ -16,6 +16,7 @@ import {
   toUnits,
   validateStrategy,
   buildPaymentTokens,
+  STRAVA_TOKEN,
   type InstanceRecord,
   type Permissions,
   type RiskContext,
@@ -245,10 +246,11 @@ describe("rental fees", () => {
 });
 
 describe("payment token registry", () => {
-  it("never enables USDG without a configured address", () => {
-    const usdg = buildPaymentTokens({}).find((t) => t.symbol === "USDG");
-    expect(usdg?.enabled).toBe(false);
-    expect(usdg?.address).toBeNull();
+  it("pays rentals in $STRAVA only", () => {
+    const tokens = buildPaymentTokens({});
+    expect(tokens.map((t) => t.symbol)).toEqual(["STRAVA"]);
+    expect(tokens[0]!.address).toBe(STRAVA_TOKEN);
+    expect(tokens[0]!.decimals).toBe(18);
   });
 });
 

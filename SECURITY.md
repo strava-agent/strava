@@ -25,7 +25,7 @@
 | Self-renting to pump stats | Blocked in both contract and API. Creator-owned instances are excluded from rankings |
 | Leaderboard cherry-picking | Median across instances, ≥ 3 independent renters, ≥ 30 closed trades, ≥ 14-day record, on-chain source only in production |
 | Silent strategy changes | Versions are immutable (DB trigger plus on-chain config hash), and rentals pin their version |
-| Unverified addresses | Token and DEX addresses come from env only. USDG stays disabled until configured, and the DEX adapter refuses to run unless `DEX_ADDRESSES_VERIFIED=true` |
+| Unverified addresses | Token and DEX addresses come from Uniswap's official Elysium deployments and are checked on-chain. Pool keys are read from the PoolManager's own `Initialize` event and must hash to the pool id before any swap |
 
 ## Threats covered by the web app (not in this repository)
 
